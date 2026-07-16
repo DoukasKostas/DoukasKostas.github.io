@@ -368,6 +368,11 @@ footer .socialLinks ul {
   margin-bottom: 1rem;
 }
 
+.section-title .resume-download {
+    margin-top: 1rem;
+    font-size: 1em;
+}
+
 #contact {
   background-color: #2a2c47;
   color: white;
