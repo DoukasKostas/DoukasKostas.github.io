@@ -206,7 +206,7 @@
           </div>
         </div>
         <div class="resume-item">
-          <h1>Education</h1>
+          <h1>Certifications</h1>
           <div class="item-content">
             <div class="job-entry">
               <h3>B.Sc. in Informatics &amp; Telecommunications</h3>
@@ -257,7 +257,7 @@
             <h3>Certified Kubernetes Application Developer (CKAD)</h3>
             <p class="desc">The Linux Foundation</p>
             <p class="date">December 2023</p>
-          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -411,6 +411,31 @@
       <p>©Copyright 2026. All rights reserved</p>
     </div>
   </footer>
+  <script>
+    // Google Analytics click tracking (GA4 events)
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest ? e.target.closest('a[href]') : null;
+      if (!a || typeof gtag !== 'function') return;
+
+      var href = a.getAttribute('href');
+      var text = (a.getAttribute('aria-label') || a.textContent || '').replace(/\s+/g, ' ').trim();
+      var params = { link_url: a.href, link_text: text, transport_type: 'beacon' };
+      var name = null;
+
+      if (a.hasAttribute('download') || /\.pdf$/i.test(href)) {
+        name = 'resume_download';
+      } else if (a.closest('#projects')) {
+        name = 'project_click';
+      } else if (/^mailto:/i.test(href)) {
+        name = 'email_click';
+      } else if (/facebook\.com|linkedin\.com|github\.com/i.test(href)) {
+        name = 'social_click';
+        params.network = (href.match(/facebook|linkedin|github/i) || [''])[0].toLowerCase();
+      }
+
+      if (name) gtag('event', name, params);
+    });
+  </script>
   <script src="main.js"></script>
 </body>
 
